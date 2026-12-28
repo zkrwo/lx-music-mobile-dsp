@@ -14,7 +14,7 @@ import ButtonPrimary from '@/components/common/ButtonPrimary'
 import playerState from '@/store/player/state'
 import settingState from '@/store/setting/state'
 
-const MIN_VALUE = 60
+const MIN_VALUE = 50
 const MAX_VALUE = 200
 
 export default () => {

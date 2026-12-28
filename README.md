@@ -1,3 +1,24 @@
+<!-- WaveDeck Audio DSP Mod | Conversation ID: c24e8aab-3dfd-470f-b781-99e9b8a72ef2 | Date: 2026-12-28 -->
+> ### 🎧 音效增强魔改版说明（基于 `lx-music-mobile v1.9.4`）
+>
+> 本仓库基于官方 [lyswhut/lx-music-mobile](https://github.com/lyswhut/lx-music-mobile) `v1.9.4` 二次开发，**除音频 DSP 音效模块外，其余逻辑与官方原版保持一致**。
+>
+> **新增功能（入口：播放详情页 → 播放器设置弹窗内实时调节）：**
+> - **智能响度均衡**：RMS 自动响度平衡 + 4ms 前瞻砖墙限幅，提供轻柔 / 标准 / 强力三档，解决切歌音量忽大忽小的问题。
+> - **10 段 Biquad 参量 EQ 均衡器**：31Hz ~ 16kHz（±12dB），内置 18 套预设（含洛雪桌面端同款预设与场景预设），支持一键归零。
+> - **空间混响（Reverb）**：内置 13 种空间场景预设（大厅、教堂、电影院、磁性立体声等），支持干湿比与房间大小调节。
+> - **3D 环绕音效（Surround）**：支持环绕（Orbit）与声场拓宽（Wide）模式，可自定义距离与速度。
+> - **音调调节（Pitch Shift）**：支持半音升降调节。
+>
+> **⚠️ 安装与迁移重要提醒（必看）：**
+> 由于本改版与官方原版使用相同包名（`cn.toside.music.mobile`）但应用签名不同，**无法直接覆盖安装官方原版**。请按以下步骤操作：
+> 1. 先在官方原版中进入 **设置 → 备份与恢复**，导出并备份你的歌单、收藏、设置及自定义音源；
+> 2. **卸载手机上的官方原版** 洛雪音乐；
+> 3. 前往本仓库 [Releases](https://github.com/zkrwo/lx-music-mobile/releases) 下载并安装改版 APK（主流新机优先选 `arm64-v8a`，不确定架构选 `universal`）；
+> 4. 打开改版应用，在 **设置 → 备份与恢复** 中重新导入刚才的备份数据与自定义音源即可。
+>
+> ---
+
 <p align="center"><a href="https://github.com/lyswhut/lx-music-mobile"><img width="200" src="https://github.com/lyswhut/lx-music-mobile/blob/master/doc/images/icon.png" alt="lx-music logo"></a></p>
 
 <h1 align="center">LX Music 移动版</h1>

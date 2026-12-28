@@ -142,6 +142,76 @@ declare global {
       'player.playbackRate': number
 
       /**
+       * 是否启用智能响度平衡（WaveDeck）
+       */
+      'player.loudnessEnable': boolean
+
+      /**
+       * 智能响度平衡档位
+       */
+      'player.loudnessMode': 'gentle' | 'standard' | 'strong'
+
+      /**
+       * 是否启用 10 段均衡器（EQ）
+       */
+      'player.eqEnable': boolean
+
+      /**
+       * 10 段均衡器频段增益（JSON 数组）
+       */
+      'player.eqBands': string
+
+      /**
+       * 是否启用音调升降调节（变调不变速）
+       */
+      'player.pitchEnable': boolean
+
+      /**
+       * 音调升降半音数 (-12 ~ +12)
+       */
+      'player.pitchSemitones': number
+
+      /**
+       * 是否启用环境混响音效
+       */
+      'player.reverbEnable': boolean
+
+      /**
+       * 环境混响场景预设
+       */
+      'player.reverbPreset': 'bright_hall' | 'cardiod_35_10_spread' | 'cinema_diningroom' | 'dining_living_true_stereo' | 'feedback_spring' | 'living_bedroom_leveled' | 'matrix_1' | 'matrix_2' | 's2_r4_bd' | 's3_r1_bd' | 'spreader50_65ms' | 'telephone' | 'tim_omni_35_10_magnetic'
+
+      /**
+       * 环境混响湿度 (0.0 ~ 1.0)
+       */
+      'player.reverbWet': number
+
+      /**
+       * 环境混响空间大小 (0.2 ~ 1.0)
+       */
+      'player.reverbRoomSize': number
+
+      /**
+       * 是否启用 3D 立体环绕（需使用耳机）
+       */
+      'player.surroundEnable': boolean
+
+      /**
+       * 3D 立体环绕模式
+       */
+      'player.surroundMode': 'orbit' | 'wide'
+
+      /**
+       * 3D 立体环绕空间距离 (1 ~ 10)
+       */
+      'player.surroundDistance': number
+
+      /**
+       * 3D 立体环绕旋转速度 (1 ~ 50)
+       */
+      'player.surroundSpeed': number
+
+      /**
        * 缓存大小设置 unit MiB
        */
       'player.cacheSize': string

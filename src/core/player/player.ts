@@ -1,4 +1,5 @@
 import { isInitialized, initial as playerInitial, isEmpty, setPause, setPlay, setResource, setStop, initTrackInfo } from '@/plugins/player'
+import { applyAudioDspConfig, parseEqBands } from '@/utils/nativeModules/audioDsp'
 import {
   setStatusText,
 } from '@/core/player/playStatus'
@@ -230,12 +231,34 @@ const handlePlay = async() => {
   if (!isInitialized()) {
     await checkNotificationPermission()
     void checkIgnoringBatteryOptimization()
+    const loudnessEnable = settingState.setting['player.loudnessEnable']
+    const eqEnable = settingState.setting['player.eqEnable']
+    const pitchEnable = settingState.setting['player.pitchEnable']
+    const reverbEnable = settingState.setting['player.reverbEnable']
+    const surroundEnable = settingState.setting['player.surroundEnable']
+    const anyDspActive = loudnessEnable || eqEnable || pitchEnable || reverbEnable || surroundEnable
+    applyAudioDspConfig({
+      loudnessEnable,
+      loudnessMode: settingState.setting['player.loudnessMode'],
+      eqEnable,
+      eqBands: parseEqBands(settingState.setting['player.eqBands']),
+      pitchEnable,
+      pitchSemitones: settingState.setting['player.pitchSemitones'],
+      reverbEnable,
+      reverbPreset: settingState.setting['player.reverbPreset'],
+      reverbWet: settingState.setting['player.reverbWet'],
+      reverbRoomSize: settingState.setting['player.reverbRoomSize'],
+      surroundEnable,
+      surroundMode: settingState.setting['player.surroundMode'],
+      surroundDistance: settingState.setting['player.surroundDistance'],
+      surroundSpeed: settingState.setting['player.surroundSpeed'],
+    })
     await playerInitial({
       volume: settingState.setting['player.volume'],
       playRate: settingState.setting['player.playbackRate'],
       cacheSize: settingState.setting['player.cacheSize'] ? parseInt(settingState.setting['player.cacheSize']) : 0,
       isHandleAudioFocus: settingState.setting['player.isHandleAudioFocus'],
-      isEnableAudioOffload: settingState.setting['player.isEnableAudioOffload'],
+      isEnableAudioOffload: anyDspActive ? false : settingState.setting['player.isEnableAudioOffload'],
     })
   }
 
