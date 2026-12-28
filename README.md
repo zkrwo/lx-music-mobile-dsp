@@ -14,7 +14,7 @@
 > 由于本改版与官方原版使用相同包名（`cn.toside.music.mobile`）但应用签名不同，**无法直接覆盖安装官方原版**。请按以下步骤操作：
 > 1. 先在官方原版中进入 **设置 → 备份与恢复**，导出并备份你的歌单、收藏、设置及自定义音源；
 > 2. **卸载手机上的官方原版** 洛雪音乐；
-> 3. 前往本仓库 [Releases](https://github.com/zkrwo/lx-music-mobile/releases) 下载并安装改版 APK（主流新机优先选 `arm64-v8a`，不确定架构选 `universal`）；
+> 3. 前往本仓库 [Releases](https://github.com/zkrwo/lx-music-mobile-dsp/releases) 下载并安装改版 APK（主流新机优先选 `arm64-v8a`，不确定架构选 `universal`）；
 > 4. 打开改版应用，在 **设置 → 备份与恢复** 中重新导入刚才的备份数据与自定义音源即可。
 >
 > ---
